@@ -7,6 +7,7 @@
 
 import OtplessBM
 import Foundation
+import UIKit
 
 class Connector: NSObject {
   @objc public static func loadUrl(_ url: NSURL) {

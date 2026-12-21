@@ -20,6 +20,23 @@ Install the OTPLESS SDK dependency by running the following command in your term
 npm i otpless-headless-rn
 ```
 
+### iOS requirements (3.2.0+)
+
+- **React Native 0.75 or later** and **iOS 15.0 or later**.
+- The iOS SDK (`OtplessBM` 4.0.0, a prebuilt binary) comes from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release) through **Swift Package Manager**, not as a CocoaPods pod. `pod install` adds the package to the project for you (React Native's `spm_dependency`). There is nothing to add to your `Podfile`.
+- Set your Podfile's `platform :ios` (and the app target's deployment target) to 15.0 or later.
+- If you get linker errors with a static setup, build with `USE_FRAMEWORKS=dynamic pod install` (see React Native's note on Swift packages and static linking).
+
+#### Native Facebook / Google login (iOS)
+
+The Facebook and Google add-ons are separate products of the same Swift package. If you used `pod 'OtplessBM/FacebookSupport'` or `pod 'OtplessBM/GoogleSupport'` before 3.2.0, remove those lines from your `Podfile`. Then add the add-ons to your app target instead:
+
+1. In Xcode, open your app's `.xcworkspace`, then **File > Add Package Dependencies…**
+2. Enter `https://github.com/otpless-tech/otpless-headless-iOS-sdk-release`, choose **Exact Version** `4.0.0`.
+3. Add `OtplessBMFacebook` and/or `OtplessBMGoogle` to your app target. Don't add `OtplessBM` to the app target; the package already links it.
+
+Adding only the Facebook or Google SDK, without these products, doesn't enable native login with the binary SDK. The Facebook / Google `Info.plist` keys and the `registerFBApp` calls stay as before.
+
 # Configure Sign up/Sign in
 
 ### Import
@@ -61,7 +78,7 @@ initialize(appId: string, loginUri?: string | null, options?: OtplessInitOptions
 
 When enabled, the native SDK pins the TLS certificate of `sigma.otpless.app` on both Android and iOS. If the pin does not match (for example behind an intercepting proxy such as Charles or Proxyman), the SDK **fails closed**: no request leaves the device and you receive `FAILED` with `statusCode` `5004` (see [Response Handling](#response-handling)). If your organisation runs a corporate proxy or a network allowlist, make sure `sigma.otpless.app` is reachable directly with its original certificate.
 
-Requires `io.github.otpless-tech:otpless-headless-sdk` >= 2.0.1 on Android and `OtplessBM/Core` >= 3.0.1 on iOS (both pulled in automatically by this package).
+Requires `io.github.otpless-tech:otpless-headless-sdk` >= 2.0.1 on Android and `OtplessBM` >= 3.0.1 on iOS (both pulled in automatically by this package).
 
 ### Disabling OTP auto-read (Android, 3.1.0+)
 
@@ -102,7 +119,7 @@ setSimBindingCallback(callback: ((event: { state: SimBindingState }) => void) | 
 
 ### Device integrity
 
-As of 3.1.0 this package pulls in `otpless-headless-sdk` 2.4.0 (Android) and `OtplessBM/Core` 3.1.1 (iOS). Device integrity attestation needs no JavaScript API on either platform:
+As of 3.2.0 this package pulls in `otpless-headless-sdk` 2.4.0 (Android) and `OtplessBM` 4.0.0 (iOS, from `otpless-headless-iOS-sdk-release`). Device integrity attestation needs no JavaScript API on either platform:
 
 - **Android — Google Play Integrity.** Internal to the native SDK. Your app must be distributed through Google Play and linked to a Play Console project for attestation to succeed. Setup does not delay `initialize`; when Play Integrity is not mandatory for your app, the SDK waits up to 5 seconds for the token before sending the intent.
 - **iOS — Apple App Attest (iOS 14+).** Internal to `OtplessBM` and switched on per app by OTPLESS through the merchant config. It runs in the background after `SDK_READY` and never delays or fails an authentication. Without any entitlement Apple issues development keys; for App Store / TestFlight builds add the `com.apple.developer.devicecheck.appattest-environment` entitlement with the value `production` to your app's entitlements file. The simulator and unsupported devices are skipped.

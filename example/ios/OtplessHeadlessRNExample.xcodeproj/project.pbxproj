@@ -11,11 +11,13 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1D08C34E607EFE25EA14A639 /* OtplessBMFacebook in Frameworks */ = {isa = PBXBuildFile; productRef = A820B4032BFEE50004B30B32 /* OtplessBMFacebook */; };
 		345634094AF2D9B19BB606B6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 59923C057A7F32558564954F /* PrivacyInfo.xcprivacy */; };
 		3CE8FB85DB8D35C6C9223066 /* libPods-OtplessHeadlessRNExample-OtplessHeadlessRNExampleTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 11C08841256EA77F0413FC91 /* libPods-OtplessHeadlessRNExample-OtplessHeadlessRNExampleTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		C252F6D82A56C5FB00FCB5FC /* Connector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C252F6D72A56C5FB00FCB5FC /* Connector.swift */; };
 		C85C0444F828A69D087A659E /* libPods-OtplessHeadlessRNExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 92981593150AE251B4C2C94A /* libPods-OtplessHeadlessRNExample.a */; };
+		CAC17F5070E5B1220C615AFB /* OtplessBMGoogle in Frameworks */ = {isa = PBXBuildFile; productRef = D8E673C933C8FCED1D5A33F2 /* OtplessBMGoogle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +68,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C85C0444F828A69D087A659E /* libPods-OtplessHeadlessRNExample.a in Frameworks */,
+				1D08C34E607EFE25EA14A639 /* OtplessBMFacebook in Frameworks */,
+				CAC17F5070E5B1220C615AFB /* OtplessBMGoogle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,6 +204,10 @@
 			dependencies = (
 			);
 			name = OtplessHeadlessRNExample;
+			packageProductDependencies = (
+				A820B4032BFEE50004B30B32 /* OtplessBMFacebook */,
+				D8E673C933C8FCED1D5A33F2 /* OtplessBMGoogle */,
+			);
 			productName = OtplessHeadlessRNExample;
 			productReference = 13B07F961A680F5B00A75B9A /* OtplessHeadlessRNExample.app */;
 			productType = "com.apple.product-type.application";
@@ -230,6 +238,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				CC511304CC3271DC7626D9DA /* XCRemoteSwiftPackageReference "otpless-headless-iOS-sdk-release" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -730,6 +741,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CC511304CC3271DC7626D9DA /* XCRemoteSwiftPackageReference "otpless-headless-iOS-sdk-release" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/otpless-tech/otpless-headless-iOS-sdk-release";
+			requirement = {
+				kind = exactVersion;
+				version = 4.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A820B4032BFEE50004B30B32 /* OtplessBMFacebook */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC511304CC3271DC7626D9DA /* XCRemoteSwiftPackageReference "otpless-headless-iOS-sdk-release" */;
+			productName = OtplessBMFacebook;
+		};
+		D8E673C933C8FCED1D5A33F2 /* OtplessBMGoogle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC511304CC3271DC7626D9DA /* XCRemoteSwiftPackageReference "otpless-headless-iOS-sdk-release" */;
+			productName = OtplessBMGoogle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

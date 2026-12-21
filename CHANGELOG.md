@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.2.0 (21st December 2026)
+### Changes
+- iOS: `OtplessBM` `3.1.1` → **`4.0.0`**, the prebuilt binary from [otpless-headless-iOS-sdk-release](https://github.com/otpless-tech/otpless-headless-iOS-sdk-release), pulled in through **Swift Package Manager** instead of the `OtplessBM/Core` CocoaPods pod. The podspec adds the package with React Native's `spm_dependency` during `pod install`. Stripped static binary with OtplessEventIO built in: about 1.0 MB in the app instead of about 1.9 MB. Includes SMS SIM binding. Every SDK call the bridge makes is unchanged, so there are no Swift or JavaScript API changes.
+- The wrapper-attribution token follows the bump: `react-native-android-3.2.0` / `react-native-ios-3.2.0`.
+
+### Breaking (iOS only)
+- Requires **React Native 0.75+** (for `spm_dependency`). `pod install` fails with a clear message on older versions.
+- Minimum iOS version **13.0 → 15.0**.
+- Native Facebook / Google login: remove `pod 'OtplessBM/FacebookSupport'` / `pod 'OtplessBM/GoogleSupport'` from your `Podfile`. Add the `OtplessBMFacebook` / `OtplessBMGoogle` products of `otpless-headless-iOS-sdk-release` 4.0.0 to your app target instead (see the README).
+- The binary `OtplessBM` module no longer re-exports UIKit. Swift files in your app that `import OtplessBM` and use UIKit types (e.g. `UIApplication` in a `registerFBApp` helper) must also `import UIKit`.
+
+Android is unchanged (`otpless-headless-sdk` 2.4.0).
+
 ## 3.1.0 (18th November 2026)
 ### Features
 - **Option to disable OTP auto-read (Android).** `initialize` options take a new optional `config`. Passing `{ config: { disableOtpAutoRead: 'true' } }` stops the Android SDK from registering the SMS / WhatsApp zero-tap OTP auto-read receivers for that `initialize` call, for SNA-only integrations. Auto-read stays on when the key is absent or its value is anything other than exactly `'true'`, so existing integrations are unchanged. Unknown keys and non-string values are dropped. iOS ignores it. The native `initialize` now takes a fifth `config` argument on both platforms.
