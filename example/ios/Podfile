@@ -23,13 +23,10 @@ target 'OtplessHeadlessRNExample' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  pod 'OtplessBM/GoogleSupport'
-  pod 'OtplessBM/FacebookSupport'
-
-  # AppCheckCore (Firebase transitive) is Swift and needs its Obj-C deps
-  # to expose module maps so it can `import` them from Swift.
-  pod 'GoogleUtilities', :modular_headers => true
-  pod 'RecaptchaInterop', :modular_headers => true
+  # OtplessBM comes through Swift Package Manager (otpless-headless-iOS-sdk-release,
+  # added by the otpless-headless-rn podspec). Native Facebook / Google login use the
+  # OtplessBMFacebook / OtplessBMGoogle products of the same package, added to the
+  # app target in the Xcode project, not pods.
 
   target 'OtplessHeadlessRNExampleTests' do
     inherit! :complete
